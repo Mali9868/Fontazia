@@ -1,0 +1,14 @@
+interface:
+  display_name: פונטזיה
+  short_description: עיצוב, שיפור ובדיקה של פונטים עבריים לכל שימוש
+  default_prompt: עם $create-hebrew-font, הציעו שלושה כיוונים לפונט עברי מקורי לפי
+    מטרת השימוש וקהל היעד.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
