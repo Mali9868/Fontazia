@@ -1,0 +1,118 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>השוואת גופנים</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:white;--fg:#101013;--line:#d9d9de;--accent:#503bb7;--warn:#973a1a;background:var(--bg);color:var(--fg);font:16px/1.5 Arial,sans-serif;margin:auto;padding:clamp(16px,4vw,52px);max-width:1300px}
+body.dark{--bg:#16161d;--fg:#fafafa;--line:#565662;--accent:#c0b2ff;--warn:#ffb090;color-scheme:dark}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;}
+header{justify-content:space-between}h1{margin:0;font-size:26px}h2{font-size:17px;margin:0;color:var(--accent)}
+nav,article,section{padding:22px 0;border-bottom:1px solid var(--line)}
+input,button,select,textarea{font:inherit;color:inherit;background:var(--bg);padding:8px;border:1px solid var(--line);border-radius:7px;max-width:100%;accent-color:var(--accent)}
+input[type=range]{vertical-align:middle;width:104px;padding:0}button{cursor:pointer}textarea{display:block;width:100%;margin-top:16px}
+main.narrow{width:375px;max-width:100%;margin:auto;outline:1px dashed var(--line);padding:0 14px}
+.sample{font-synthesis:none;font-weight:normal;line-height:1.48;overflow-wrap:anywhere;white-space:pre-wrap;margin:10px 0}
+.warn{color:var(--warn);font-size:14px;overflow-wrap:anywhere}
+.small{font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+svg{max-width:100%;height:255px;display:block;margin:auto}summary{cursor:pointer}label{max-width:100%;margin:6px 0 6px 22px}output{display:inline-block;direction:ltr;min-width:50px}nav{padding:12px 0}select{max-width:240px}#face{width:206px} #vectors>div{min-width:0;overflow-wrap:anywhere}@media(max-width:550px){nav label{margin-left:10px}.grid{display:block}.grid>div{margin-bottom:20px}}
+</style>
+<header><h1></h1><button id="dark">מצב בהיר או כהה</button></header>
+<textarea rows="2" id="sample" aria-label="טקסט לבדיקה" dir="auto"></textarea>
+<nav>
+<button type="button" id="reveal" hidden></button>
+<button type="button" id="switch" hidden></button>
+<label>תצוגה <select id="face"><option value="all">כל הגופנים</option></select></label>
+<label>גודל <input type="range" id="size" min="12" max="130" value="60" dir="ltr"> <output id="px"></output></label>
+<label>ריווח <input type="range" id="tracking" min="-30" max="80" value="0" dir="ltr"> <output id="em"></output></label>
+<label><input type="checkbox" id="narrow"> תצוגה צרה</label>
+<label><input type="checkbox" id="kern" checked> קרנינג</label>
+</nav>
+<main id="preview"></main>
+<section><div class="row"><h2>מבנה האות</h2><select id="glyph" aria-label="בחירת אות"></select><label><input id="nodes" type="checkbox" checked> נקודות בקרה</label></div>
+<p class="small">עיגול מלא מסמן נקודת מתאר ועיגול חלול מסמן נקודת בקרה. הקו האופקי מסמן את קו הבסיס.</p>
+<div id="vectors" class="grid"></div></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), alphabet="אבגדהוזחטיךכלםמןנסעףפץצקרשת";
+function add(parent,tag,text,cls){const n=document.createElement(tag);n.textContent=text;n.className=cls||"";parent.append(n);return n}
+let blind=data.blind, testing=false, draft=data.text;
+const label=f=>blind?f.tag:[f.tag,f.name,f.weight].filter(Boolean).join(" · ");
+$("reveal").hidden=!data.blind;
+$("switch").hidden=!data.holdout;
+$("reveal").onclick=()=>{blind=!blind;render()};
+$("switch").onclick=()=>{
+ if(!testing)draft=$("sample").value;
+ testing=!testing;
+ $("sample").value=testing?data.holdout:draft;
+ $("sample").readOnly=testing;
+ render();
+};
+$("sample").value=data.text;
+const sheet=add(document.head,"style","");
+data.faces.forEach((f,i)=>{
+ f.id="Proof"+i;
+ f.tag=data.blind?"דגם "+(i+1):"";
+ sheet.textContent+="@font-face{font-family:"+f.id+";src:url("+f.uri+");font-weight:400;}";
+ $("face").add(new Option(label(f),i))
+});
+const letters=new Set(data.faces.flatMap(f=>Object.keys(f.shapes)));
+[...letters].sort((a,b)=>a.localeCompare(b,"he")).forEach(c=>$("glyph").add(new Option(c,c)));
+$("glyph").value=[...data.text].find(c=>letters.has(c))||$("glyph").value;
+const selected=()=>data.faces.filter((f,i)=>$("face").value==="all"||i===+$("face").value);
+function draw(){
+ $("vectors").textContent="";
+ for(const f of selected()){
+ const box=add($("vectors"),"div","");add(box,"b",label(f));
+ const g=f.shapes[$("glyph").value];if(!g){add(box,"p","אין מתאר לאות זו");continue}
+ const ns="http://www.w3.org/2000/svg";
+ function shape(parent,tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el}
+ const xs=g.nodes.map(p=>p[0]),ys=g.nodes.map(p=>p[1]),pad=f.upm*.07;
+ const x=Math.min(...xs,0)-pad,y=Math.min(...ys,0)-pad,r=Math.max(g.w,...xs)+pad,t=Math.max(...ys,0)+pad;
+ const svg=shape(box,"svg",{viewBox:[x,-t,r-x,t-y].join(" ")});
+ const group=shape(svg,"g",{transform:"scale(1,-1)"});
+ shape(group,"path",{d:"M"+x+" 0H"+r,stroke:"var(--line)","stroke-width":f.upm*.004});
+ shape(group,"path",{d:g.d,fill:"currentColor","fill-opacity":.12,stroke:"currentColor","stroke-width":f.upm*.004});
+ if($("nodes").checked)for(const [cx,cy,on] of g.nodes)shape(group,"circle",{cx,cy,r:f.upm*.009,fill:on?"var(--accent)":"var(--bg)",stroke:"var(--accent)","stroke-width":f.upm*.004});
+ }}
+function render(){
+ document.title=document.querySelector("h1").textContent=blind?"השוואה ללא שמות":data.title;
+ $("reveal").textContent=blind?"חשיפת שמות":"הסתרת שמות";
+ $("switch").textContent=testing?"חזרה לדוגמה":"בדיקה במילים חדשות";
+ data.faces.forEach((f,i)=>$("face").options[i+1].textContent=label(f));
+ const px=$("size").value,em=$("tracking").value/1000;
+ $("px").textContent=px+"px";$("em").textContent=em+"em";
+ const main=$("preview");main.textContent="";main.classList.toggle("narrow",$("narrow").checked);
+ for(const f of selected()){
+ const art=add(main,"article","");add(art,"h2",label(f));
+ const note=add(art,"div","","warn");
+  function loadError(){
+   note.textContent="הגופן לא נטען. אי אפשר להשוות את הדגם הזה.";
+   art.querySelectorAll(".sample").forEach(n=>n.remove());
+ }
+ document.fonts.load("16px "+f.id).then(v=>{
+   if(!v.length){loadError();return}
+   art.querySelectorAll(".sample").forEach(n=>n.hidden=false);
+ }).catch(loadError);
+ function sample(str,size){
+ if(!str)return;
+ const n=add(art,"div",str,"sample");n.dir="auto";n.hidden=true;
+ Object.assign(n.style,{fontFamily:f.id+",sans-serif",fontSize:size+"px",letterSpacing:em+"em",fontKerning:$("kern").checked?"normal":"none"});
+ const missing=[...new Set([...str].filter(c=>!"\n\r\t".includes(c)&&!f.chars.includes(c)))];
+ if(missing.length&&blind){
+   n.remove();
+   add(art,"div","הדוגמה הוסתרה כי חסרים בה תווים · "+missing.map(c=>c===" "?"רווח":c).join(" "),"warn");
+   return;
+ }
+ if(missing.length)add(art,"div","תווים חסרים שעשויים להופיע בגופן חלופי · "+missing.map(c=>c===" "?"רווח":c).join(" "),"warn")
+ }
+ sample($("sample").value,px);
+ if(!blind){sample(alphabet,26);sample(data.copy,17);sample(data.extra,18)}
+ }
+ draw()
+}
+for(const id of ["sample","size","tracking","face","narrow","kern"])$(id).oninput=render;
+$("nodes").onchange=$("glyph").onchange=draw;
+$("dark").onclick=()=>document.body.classList.toggle("dark");render();
+</script>
+</html>

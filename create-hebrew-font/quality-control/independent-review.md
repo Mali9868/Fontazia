@@ -1,0 +1,21 @@
+# Independent review on every round
+
+## When and how
+
+On every substantive output, including a single direction, prompt, critique, technical repair or revision, launch a fresh reviewer with the available subagent tool. Review competing options together. Run a new review after changes to the work, before presenting them as resolved. A question requesting missing input or a status update alone needs no review. If you are the delegated reviewer, do the review yourself and stop. Never delegate recursively.
+
+Start a new thread with no inherited conversation. Set fork_turns="none" explicitly whenever supported. Use neutral filenames. If context isolation is unavailable, disclose the exposure to prior judgments and do not call the review blind. Send the current brief, constraints and exactly the relevant artifact or its readable location. If a reviewer cannot see an attachment, provide a viewable copy within the allowed workspace. For fonts include actual word images, target sizes and technical reports when relevant. In a recognition test, withhold the second card and key at first, show the second card only after a choice, and never show the key. Use the [selection guide](selection.md). For a prompt supply the exact draft. For a comparison, use neutral labels. Withhold names, origin, cost, your ranking, the intended winner and any suggested critique. Do not send private files to outside services or contact a person.
+
+Begin every round with the [impact test](impact.md). Collect the first impression and any blind recognition response before giving the reviewer the wider context. Then use this request, adapted to the task:
+
+> Act as an independent Hebrew type reviewer. This is a review only. Do not delegate, edit, publish or contact anyone. Evaluate the attached work for the stated task. Identify what you could actually inspect. Decide whether you would use it on a real project of this kind, choose a candidate if relevant, or reject all. What exactly earns the choice? Point to a successful feature worth preserving and a weakness worth fixing, each with a location and consequence. Say when evidence is missing. State the first correction and a test that could show whether it helped. Name any trade-off or risk of losing character. Do not invent praise, defects or results.
+
+Wait for the response. Confirm that the reviewer saw the artifact. A text description cannot support a visual verdict. If the tool fails, retry once with an accessible artifact when possible. If no independent review is possible, say so briefly, carry out a separate self-check and label the work provisional. Never count a self-check as a subagent or a human designer's opinion.
+
+## Use the review
+
+- Record your own judgment before reading the verdict. Compare both against the brief and actual examples. Give greater weight to repeatable evidence at the target size than to personal taste. State a material disagreement when it affects the choice.
+- For a revision ask for a fresh comparison of the old and new samples in shuffled order, without saying which is newer. Check the original defect after collecting the fresh verdict. Verify that the strongest feature survived. Report regressions.
+- During creation fix the highest-impact supported issue, preserve the good feature, render and run a fresh review. When all options fail, replace the weak idea instead of promoting the least bad one. If repeated rounds stop improving or a source is missing, deliver the strongest draft with the unresolved problem and the next concrete test. A minor preference alone need not trigger another drawing.
+- For critique alone, deliver the diagnosis without editing the artwork. For a prompt, assess whether the instructions will produce genuinely different designs and a testable result. For an audit, check reproducibility, coverage and unsupported claims.
+- Keep the user-facing verdict short. Include what works, what falls short, and the first change made or recommended. For subsequent rounds say what improved and what remains. Identify the reviewer as an AI subagent when mentioning the review. Respect requests for just the artifact or just the prompt. Never claim a professional endorsement from this step.
