@@ -17,6 +17,10 @@ Before delivering any substantive work, follow [independent review](quality-cont
 
 Run the [impact test](quality-control/impact.md) in every independent review, including refinements and exports. Record first impressions, recognition and actual use. Report a candid verdict or mark untested. Preserve brand constraints.
 
+## Check line rhythm and optical spacing
+
+At each prototype, revision and final proof, apply the [line rhythm check](quality-control/review.md#line-rhythm-check) at the intended size. Ask reviewers to locate any jump in height, weight or spacing and identify the distinctive feature worth preserving. For a critique, report only what the supplied material supports.
+
 ## Design standard
 
 Read [studio process](design-styles/studio.md) for creation, major redesign, visual direction and requests for a striking professional typeface. Apply it by default, even when the user does not mention premium quality. Define a specific use for which a designer would actively choose this face over a familiar alternative. Set an original, recognizable idea that works in unfamiliar words and survives at the intended size. A checklist or technical pass cannot substitute for a convincing drawing. If all options look generic, change the underlying shapes and redraw before recommending one. Keep subtle text designs subtle. Respect an intentionally familiar style when requested.

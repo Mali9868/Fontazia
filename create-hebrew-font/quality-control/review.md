@@ -33,3 +33,10 @@ Use these proposed weights for internal prioritization or an explicitly requeste
 | Engineering | 5 | Actual tested coverage, shaping and export parity |
 
 Block a ready-for-use claim for corrupt exports, missing promised coverage, silent substitution, broken shaping or clipping regardless of score. A draft can be delivered with limits stated. Acknowledge when fit to the brief or visual tests cannot be evaluated.
+
+## Line rhythm check
+
+1. Read the line at its intended size before zooming in. Mark the exact letter or gap where the eye hesitates. Repeat the same sequence in unfamiliar words and a paragraph, for example שלום, תשלום, משלוח for של. If coverage is limited, use supported words and state what remains untested.
+2. For a vertical jump, compare the baseline, apparent body height and stroke weight against neighboring letters. Allow for curved overshoots, the tall ל, descending final forms and deliberate variation. Keep expressive details that still read smoothly.
+3. Judge the white space between contours by eye. Equal numeric distances can look uneven. With a working font, test the suspect letter beside several flat and rounded neighbors with kerning off and on. A recurring imbalance on one side suggests a sidebearing issue. An isolated pair suggests a kerning exception.
+4. When editing, stabilize outlines first, then adjust sidebearings and finally any remaining pairs. Compare before and after at identical size and tracking on the original line and fresh text. Keep a change only if it improves rhythm without weakening the design. If the effect cannot be reproduced, record the uncertainty.
